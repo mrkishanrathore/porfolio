@@ -32,7 +32,7 @@ export default function Contact() {
               <div className="contact-profile-pic">
                 <img
                   src={require("../../assets/images/myPhoto.png")}
-                  alt="Profile"
+                  alt="Kishan Rathore"
                 />
               </div>
 
@@ -61,7 +61,7 @@ export default function Contact() {
               <DisplayLottie animationData={email} />
             ) : (
               <img
-                alt="Man working"
+                alt=""
                 src={require("../../assets/images/contactMailDark.svg")}
               ></img>
             )}

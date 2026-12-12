@@ -60,11 +60,11 @@
 
 .projects-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1rem 1rem;
 }
 
-.project-card-footer span.project-tag {
+.project-card-footer a.project-tag {
   background: $buttonColor;
   color: $lightBackground3;
   vertical-align: middle;
@@ -79,6 +79,7 @@
   margin: 0 0.5rem 0.5rem 0;
   padding: 0 0.75em;
   cursor: pointer;
+  text-decoration: none;
   transition: 0.2s ease-in;
 }
 
@@ -87,4 +88,9 @@
     font-size: 16px;
     text-align: center;
   }
+}
+
+.project-card-footer a.project-tag:hover,
+.project-card-footer a.project-tag:focus-visible {
+  background: $buttonHover;
 }

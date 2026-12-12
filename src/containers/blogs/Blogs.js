@@ -22,13 +22,14 @@ export default function Blogs() {
       : NaN;
   }
   useEffect(() => {
-    if (blogSection.displayMediumBlogs === "true") {
+    if (blogSection.display && blogSection.displayMediumBlogs === "true") {
       const getProfileData = () => {
         fetch("/blogs.json")
           .then(result => {
             if (result.ok) {
               return result.json();
             }
+            throw new Error("blogs.json not found");
           })
           .then(response => {
             setMediumBlogsFunction(response.items);

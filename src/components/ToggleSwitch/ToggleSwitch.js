@@ -12,6 +12,7 @@ const ToggleSwitch = () => {
     <label className="switch">
       <input
         type="checkbox"
+        aria-label="Toggle dark mode"
         checked={isDark}
         onChange={() => {
           styleContext.changeTheme();
@@ -19,7 +20,9 @@ const ToggleSwitch = () => {
         }}
       />
       <span className="slider round">
-        <span className="emoji">{isChecked ? emoji("🌜") : emoji("☀️")}</span>
+        <span className="emoji" aria-hidden="true">
+          {isChecked ? emoji("🌜") : emoji("☀️")}
+        </span>
       </span>
     </label>
   );

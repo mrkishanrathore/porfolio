@@ -10,7 +10,19 @@ export default function Footer() {
     <Fade bottom duration={1000} distance="5px">
       <div className="footer-div">
         <p className={isDark ? "dark-mode footer-text" : "footer-text"}>
-          {emoji("Thanks for visiting my portfolio!  😊")}
+          {emoji("Thanks for visiting my portfolio! 😊")}
+        </p>
+        <p className={isDark ? "dark-mode footer-text" : "footer-text"}>
+          Built on the open-source{" "}
+          <a
+            href="https://github.com/saadpasta/developerFolio"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-link"
+          >
+            developerFolio
+          </a>{" "}
+          template (GPL-3.0).
         </p>
       </div>
     </Fade>

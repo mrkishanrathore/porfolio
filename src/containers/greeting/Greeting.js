@@ -25,7 +25,9 @@ export default function Greeting() {
               >
                 {" "}
                 {greeting.title}{" "}
-                <span className="wave-emoji">{emoji("👋")}</span>
+                <span className="wave-emoji" aria-hidden="true">
+                  {emoji("👋")}
+                </span>
               </h1>
               <p
                 className={
@@ -41,13 +43,12 @@ export default function Greeting() {
               <div className="button-greeting-div">
                 <Button text="Contact me" href="#contact" />
                 {greeting.resumeLink && (
-                  <a
+                  <Button
+                    text="Download my resume"
                     href={require("./Kishan_s_Resume.pdf")}
-                    download="Resume.pdf"
+                    download="Kishan_Rathore_Resume.pdf"
                     className="download-link-button"
-                  >
-                    <Button text="Download my resume" />
-                  </a>
+                  />
                 )}
               </div>
             </div>
@@ -57,7 +58,7 @@ export default function Greeting() {
               <DisplayLottie animationData={landingPerson} />
             ) : (
               <img
-                alt="man sitting on table"
+                alt=""
                 src={require("../../assets/images/manOnTable.svg")}
               ></img>
             )}
