@@ -20,7 +20,7 @@ npm test           # run the test suite
 npm run format     # format the code with Prettier
 ```
 
-## Optional: GitHub and Medium data
+## Optional: GitHub, Medium and analytics settings
 
 The "Open Source" projects and GitHub profile card use data fetched at build time
 by [`fetch.js`](fetch.js). Without it, the site simply shows the regular contact

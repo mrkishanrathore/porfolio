@@ -369,7 +369,7 @@ const contactInfo = {
 // Twitter Section
 
 const twitterDetails = {
-  userName: "", // TODO(Kishan): your X/Twitter username without @, if you enable this section
+  userName: "", // X/Twitter username without @ (section is hidden)
   display: false // Set true to display this section
 };
 
