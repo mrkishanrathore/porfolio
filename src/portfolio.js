@@ -35,7 +35,7 @@ const greeting = {
 
 const socialMediaLinks = {
   github: "https://github.com/mrkishanrathore",
-  linkedin: "https://www.linkedin.com/in/kishan-rathour-56b02b159",
+  linkedin: "https://www.linkedin.com/in/kishan-rathore-56b02b159",
   gmail: "KishanRathore58262@gmail.com",
   display: true // Set false to hide this section
 };
