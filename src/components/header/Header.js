@@ -24,6 +24,14 @@ function Header() {
   const viewTalks = talkSection.display;
   const viewResume = resumeSection.display;
 
+  // Close the mobile menu after a link is tapped (not when toggling the theme)
+  const closeMobileMenu = event => {
+    if (event.target.closest("a[href]")) {
+      const menuToggle = document.getElementById("menu-btn");
+      if (menuToggle) menuToggle.checked = false;
+    }
+  };
+
   return (
     <Headroom>
       <header className={isDark ? "dark-menu header" : "header"}>
@@ -32,15 +40,26 @@ function Header() {
           <span className="logo-name">{greeting.username}</span>
           <span className="grey-color">/&gt;</span>
         </a>
-        <input className="menu-btn" type="checkbox" id="menu-btn" />
+        <input
+          className="menu-btn"
+          type="checkbox"
+          id="menu-btn"
+          aria-label="Toggle navigation menu"
+        />
         <label
           className="menu-icon"
           htmlFor="menu-btn"
           style={{color: "white"}}
         >
-          <span className={isDark ? "navicon navicon-dark" : "navicon"}></span>
+          <span
+            className={isDark ? "navicon navicon-dark" : "navicon"}
+            aria-hidden="true"
+          ></span>
         </label>
-        <ul className={isDark ? "dark-menu menu" : "menu"}>
+        <ul
+          className={isDark ? "dark-menu menu" : "menu"}
+          onClick={closeMobileMenu}
+        >
           {viewSkills && (
             <li>
               <a href="#skills">Skills</a>
@@ -48,12 +67,18 @@ function Header() {
           )}
           {viewExperience && (
             <li>
-              <a href="#experience">Work Experiences</a>
+              <a href="#experience">Experience</a>
             </li>
           )}
           {viewOpenSource && (
             <li>
-              <a href="https://github.com/mrkishanrathore"target="_blank" rel="noopener noreferrer">Open Source</a>
+              <a
+                href="https://github.com/mrkishanrathore"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Source
+              </a>
             </li>
           )}
           {viewAchievement && (

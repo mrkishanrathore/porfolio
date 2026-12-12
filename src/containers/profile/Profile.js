@@ -18,17 +18,20 @@ export default function Profile() {
       const getProfileData = () => {
         fetch("/profile.json")
           .then(result => {
-            if (result.ok) {
+            const isJson = (result.headers.get("content-type") || "").includes(
+              "json"
+            );
+            if (result.ok && isJson) {
               return result.json();
             }
+            throw new Error("profile.json not found");
           })
           .then(response => {
             setProfileFunction(response.data.user);
           })
-          .catch(function (error) {
-            console.error(
-              `${error} (because of this error GitHub contact section could not be displayed. Contact section has reverted to default)`
-            );
+          .catch(function () {
+            // No GitHub data was generated at build time: show the regular
+            // contact section instead.
             setProfileFunction("Error");
             openSource.showGithubProfile = "false";
           });

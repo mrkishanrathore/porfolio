@@ -18,22 +18,28 @@ export default function Projects() {
     const getRepoData = () => {
       fetch("/profile.json")
         .then(result => {
-          if (result.ok) {
+          const isJson = (result.headers.get("content-type") || "").includes(
+            "json"
+          );
+          if (result.ok && isJson) {
             return result.json();
           }
-          throw result;
+          throw new Error("profile.json not found");
         })
         .then(response => {
           setrepoFunction(response.data.user.pinnedItems.edges);
         })
-        .catch(function (error) {
-          console.error(
-            `${error} (because of this error, nothing is shown in place of Projects section. Also check if Projects section has been configured)`
-          );
+        .catch(function () {
+          // profile.json is only generated when GitHub data is fetched at
+          // build time (see README). Without it the section is hidden.
           setrepoFunction("Error");
         });
     };
-    getRepoData();
+    if (openSource.display) {
+      getRepoData();
+    } else {
+      setrepoFunction("Error");
+    }
   }, []);
 
   function setrepoFunction(array) {
