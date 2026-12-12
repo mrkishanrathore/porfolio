@@ -179,7 +179,7 @@ const workExperiences = {
       role: "Full Stack Developer / Oracle Fusion Developer",
       company: "Inyxa",
       companylogo: require("./assets/images/inyxaLogo.png"),
-      date: "June 2025 – Present",
+      date: "June 2024 – Present",
       desc: "Working on enterprise-grade Warehouse Management System (EasyPick WMS) and Oracle Fusion ERP integrations.",
       descBullets: [
         "Developing and customizing WMS modules using C#, .NET, JavaScript, and SQL based on client requirements",
